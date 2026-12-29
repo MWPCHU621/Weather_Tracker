@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import rainy from '../Icons/amcharts_weather_icons/animated/rainy-5.svg';
 import thunder from '../Icons/amcharts_weather_icons/animated/thunder.svg';
 import drizzle from '../Icons/amcharts_weather_icons/animated/rainy-1.svg';

@@ -1,12 +1,11 @@
 import { useDispatch } from 'react-redux';
-import { useState } from 'react';
-import { convertCityToCoord, convertZipcodeToCoord, getCityInfoSevenDay } from '../Helper/ApiCalls';
-import AddIcon from '@material-ui/icons/Add';
-import { TextField } from '@material-ui/core';
+import { useState, type JSX } from 'react';
+import { convertCityToCoord, convertZipcodeToCoord, getCityForecast } from '../Helper/ApiCalls';
+import AddIcon from '@mui/icons-material/Add';
+import { TextField } from '@mui/material';
 import '../style/searchBar.css';
 import { addWeatherInfo } from '../Reducers/WeatherInfoSlice';
 import { getWeatherDayInfo } from '../Helper/HelperFunctions';
-import { isConstructorDeclaration } from 'typescript';
 
 export function CitySearchBar(): JSX.Element {
 
@@ -19,12 +18,13 @@ export function CitySearchBar(): JSX.Element {
     return (
         <div className="searchBar_container">
             <form onSubmit={handleCitySubmit} className="add_city_form">
-                <TextField className="search_city_textarea textarea" placeholder="Example: toronto" label="city name" value={cityName} onChange={handleCityChange} />
+                <TextField variant="standard" className="search_city_textarea textarea" placeholder="Example: toronto" label="city name" value={cityName} onChange={handleCityChange} />
                 <button type="submit" data-testid="citySearchBtn" className="add_city_btn"><AddIcon /></button>
             </form>
 
             <form onSubmit={handleZipcodeSubmit} className="add_city_form">
                 <TextField 
+                    variant="standard"
                     className="search_zipcode_textarea textarea" 
                     placeholder="Example: a2c,ca" 
                     label="zipcode, country code"
@@ -68,7 +68,7 @@ export function CitySearchBar(): JSX.Element {
             return coord;
         })
         .then(coord => {
-            getCityInfoSevenDay(coord.lat, coord.lon).then((data) => {
+            getCityForecast(coord.lat, coord.lon).then((data) => {
                 let weatherInfo: any = {
                     description: data.current.weather[0].description,
                     currentTemp: data.current.feels_like + "C",
@@ -80,7 +80,7 @@ export function CitySearchBar(): JSX.Element {
                     dailyInfo: [],
                 }
                 
-                for(let i=1; i<8; i++) {
+                for(let i=1; i<data.daily.length; i++) {
                     weatherInfo.dailyInfo.push(getWeatherDayInfo(data.daily[i]));    
                 }
                 
@@ -111,7 +111,7 @@ export function CitySearchBar(): JSX.Element {
             return coord;
         })
         .then(coord => {
-            getCityInfoSevenDay(coord.lat, coord.lon).then((data) => {
+            getCityForecast(coord.lat, coord.lon).then((data) => {
                 let weatherInfo: any = {
                     description: data.current.weather[0].description,
                     currentTemp: data.current.feels_like,
@@ -123,7 +123,7 @@ export function CitySearchBar(): JSX.Element {
                     dailyInfo: [],
                 }
 
-                for(let i=1; i<8; i++) {
+                for(let i=1; i<data.daily.length; i++) {
                     weatherInfo.dailyInfo.push(getWeatherDayInfo(data.daily[i]));    
                 }
                 

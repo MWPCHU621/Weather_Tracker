@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { weatherToIcon } from '../Helper/HelperFunctions';
 import '../style/dailyInfo.css';
 

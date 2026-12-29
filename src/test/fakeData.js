@@ -1,119 +1,22 @@
-export const fakeData = {
-        "current": {
-            "feels_like": 23.85,
-            "humidity": 38,
-            "wind_speed": 0.45,
-            "weather": [{"description": "few clouds"}]
-        },
-        "daily": [
-            {
-                "dt": 1628960400,
-                "temp": {
-                    "day": 24.32,
-                    "min": 17.29,
-                    "max": 24.81,
-                },
-                "weather": [
-                    {
-                        "main": "Clouds"
-                    }
-                ],
-            },
-            {
-                "dt": 1629046800,
-                "temp": {
-                    "day": 23.46,
-                    "min": 14.84,
-                    "max": 24.09,
-                },
-                "weather": [
-                    {
-                        "main": "Clouds"
-                    }
-                ],
-            },
-            {
-                "dt": 1629133200,
-                "temp": {
-                    "day": 24.62,
-                    "min": 17.21,
-                    "max": 25.03,
-                },
-                "weather": [
-                    {
-                        "main": "Clouds"
-                    }
-                ],
-            },
-            {
-                "dt": 1629219600,
-                "temp": {
-                    "day": 20.98,
-                    "min": 20.52,
-                    "max": 21.89,
-                },
-                "weather": [
-                    {
-                        "main": "Rain"
-                    }
-                ],
-                "rain": 6.56
-            },
-            {
-                "dt": 1629306000,
-                "temp": {
-                    "day": 26.82,
-                    "min": 19.83,
-                    "max": 27.16,
-                },
-                "weather": [
-                    {
-                        "main": "Rain"
-                    }
-                ],
-                "rain": 1.19
-            },
-            {
-                "dt": 1629392400,
-                "temp": {
-                    "day": 25.6,
-                    "min": 21.53,
-                    "max": 25.6,
-                },
-                "weather": [
-                    {
-                        "main": "Rain"
-                    }
-                ],
-                "rain": 14.11
-            },
-            {
-                "dt": 1629478800,
-                "temp": {
-                    "day": 27.41,
-                    "min": 20.74,
-                    "max": 27.41,
-                },
-                "weather": [
-                    {
-                        "main": "Rain",
-                    }
-                ],
-                "rain": 5.86
-            },
-            {
-                "dt": 1629565200,
-                "temp": {
-                    "day": 25.36,
-                    "min": 22.48,
-                    "max": 27.9,
-                },
-                "weather": [
-                    {
-                        "main": "Rain"
-                    }
-                ],
-                "rain": 3.28
-            }
-        ]
-}
+const HOUR = 3600;
+
+// Aug 14 2021 6pm UTC, which is 2pm in Toronto.
+const START = 1628964000;
+
+export const fakeCurrentWeather = {
+    dt: START,
+    main: { temp: 24.32, feels_like: 23.85, temp_min: 23.1, temp_max: 24.81, humidity: 38 },
+    wind: { speed: 0.45 },
+    weather: [{ main: "Clouds", description: "few clouds" }],
+};
+
+// 40 forecasts, 3 hours apart. The temperature is the number of the forecast, and it only rains in the first two.
+export const fakeForecast = {
+    city: { timezone: -4 * HOUR },
+    list: Array.from({ length: 40 }, (_, i) => ({
+        dt: START + (i + 1) * 3 * HOUR,
+        main: { temp: i, temp_min: i, temp_max: i },
+        weather: [{ main: i < 8 ? "Rain" : "Clear" }],
+        ...(i < 2 && { rain: { "3h": 1.1 } }),
+    })),
+};
